@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+    <h2>Cats</h2>
+    <p class="lead-text">Our fluffy friends are rescued, loved and simply adorable...</p>
+
+    <form method="get" class="filter-form" role="search">
+        <div class="form-row">
+            <div class="col-md-5 mb-2">
+                <input type="search" name="query" value="{{ request.GET.query }}" class="form-control"
+                       placeholder="Search by name or character..." aria-label="Search cats">
+            </div>
+            <div class="col-md-2 mb-2">
+                <select name="eyes" class="form-control" aria-label="Eyes">
+                    <option value="">All eyes</option>
+                    {% for eyes in eyes_choices %}
+                        <option value="{{ eyes }}" {% if eyes == request.GET.eyes %}selected{% endif %}>{{ eyes }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2 mb-2">
+                <select name="fur" class="form-control" aria-label="Fur">
+                    <option value="">All furs</option>
+                    {% for fur in fur_choices %}
+                        <option value="{{ fur }}" {% if fur == request.GET.fur %}selected{% endif %}>{{ fur }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3 mb-2">
+                <button class="btn btn-primary btn-block" type="submit"><i class="fa-solid fa-paw"></i> Find Your Catmate</button>
+            </div>
+        </div>
+        {% if request.GET.query or request.GET.eyes or request.GET.fur %}
+            <p class="card-meta">{{ page_obj.paginator.count }} cat{{ page_obj.paginator.count|pluralize }} found &middot;
+                <a href="{% url 'cats:list' %}">Show All</a></p>
+        {% endif %}
+    </form>
+
+    <section class="row card-list">
+        {% for cat in cat_list %}
+            <article class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100">
+                    {% if cat.image_url %}
+                        <a href="{{ cat.image_url }}" target="_blank">
+                            <img src="{{ cat.image_url }}" alt="{{ cat.name }}" class="card-img-top">
+                        </a>
+                    {% else %}
+                        <div class="card-img-placeholder"><i class="fa-solid fa-cat"></i></div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h3 class="card-title">{{ cat }}</h3>
+                        <p class="card-meta">{{ cat.fur }} fur &middot; {{ cat.eyes }} eyes</p>
+                        {% if cat.memories.all %}
+                            <h4 class="card-subheading">Memories</h4>
+                            {% for memory in cat.memories.all %}
+                                <p class="mb-1"><a href="{% url 'memories:detail' memory.pk %}">{{ memory }}</a></p>
+                            {% endfor %}
+                            <div class="thumbnails">
+                                {% for memory in cat.memories.all %}
+                                    {% if memory.image %}
+                                        <img src="{{ memory.image.url }}" alt="Memory Image">
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="card-footer">
+                        <a class="btn btn-primary btn-sm" href="{% url 'cats:detail' cat.pk %}">{{ cat.name }} Cat Details</a>
+                    </div>
+                </div>
+            </article>
+        {% empty %}
+            <div class="my-3 col-12">
+                {% if request.GET.query or request.GET.eyes or request.GET.fur %}
+                    <p>No catmate found... they're napping somewhere out there. Please give it another try!</p>
+                {% endif %}
+                <img src="{% static 'images/toshi.jpg' %}" alt="Toshi Cat" width="600px" height="auto">
+            </div>
+        {% endfor %}
+    </section>
+
+    <div class="my-3"><a class="btn btn-primary" href="{% url 'cats:create' %}">Add Cat</a></div>
+
+    {% if page_obj.has_other_pages %}
+        {% include 'common/pagination.html' %}
+    {% endif %}
+
+{% endblock %}

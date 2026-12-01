@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+    {% for message in messages %}
+        <div class="alert alert-success">{{ message }}</div>
+    {% endfor %}
+
+    <h2>Memories</h2>
+    <section class="row card-list">
+        {% for memory in memory_list %}
+            <article class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100">
+                    {% if memory.image %}
+                        <a href="{{ memory.image.url }}" target="_blank">
+                            <img src="{{ memory.image.url }}" alt="Memory Image" class="card-img-top">
+                        </a>
+                    {% else %}
+                        <div class="card-img-placeholder"><i class="fa-solid fa-paw"></i></div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h3 class="card-title">{{ memory.title }}</h3>
+                        <p class="card-meta">by {{ memory.author }}</p>
+                        {% if memory.experience %}
+                            <p>for <a href="{% url 'experiences:detail' memory.experience.slug %}">{{ memory.experience }}</a></p>
+                        {% endif %}
+                        {% if memory.cats.all %}
+                            <h4 class="card-subheading">featuring</h4>
+                            <p>
+                                {% for cat in memory.cats.all %}
+                                    <a href="{% url 'cats:detail' cat.pk %}">{{ cat }}</a>{% if not forloop.last %}, {% endif %}
+                                {% endfor %}
+                            </p>
+                        {% endif %}
+                    </div>
+                    <div class="card-footer">
+                        <a class="btn btn-primary btn-sm" href="{% url 'memories:detail' memory.pk %}">Details</a>
+                    </div>
+                </div>
+            </article>
+        {% empty %}
+            <div class="my-3">
+                <img src="{% static 'images/hestia_hephaestus.jpg' %}" alt="Hestia Hephaestus Cats" width="600px"
+                     height="auto">
+            </div>
+        {% endfor %}
+    </section>
+
+    <div><a class="btn btn-primary" href="{% url 'memories:create' %}">Share Your Memory</a></div>
+
+    {% if page_obj.has_other_pages %}
+        {% include 'common/pagination.html' %}
+    {% endif %}
+
+{% endblock %}

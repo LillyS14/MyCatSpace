@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+    <div class="not-found">
+        <h2>OOPS... Sorry, Error 404 - Not Found</h2>
+
+        <img src="{% static 'images/oops.gif' %}"
+             alt="Cat typing on a laptop">
+
+        <h4 class="mt-3">Who let the cats out?</h4>
+        <a class="btn btn-primary" href="javascript:history.back()">Paw Back</a>
+    </div>
+{% endblock %}

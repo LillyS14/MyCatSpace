@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load memory_extras %}
+{% load static %}
+
+{% block content %}
+    <h2>Experiences</h2>
+    <article class="card detail-card">
+        <div class="card-header">
+            <h4 class="mb-0">{{ experience }}</h4>
+            {% if not experience.is_available %}<span class="badge badge-unavailable">CURRENTLY UNAVAILABLE</span>{% endif %}
+        </div>
+
+        {% if experience.cover_image_url %}
+            <img src="{{ experience.cover_image_url }}" alt="Cover Image" class="detail-img">
+        {% else %}
+            <img src="{% static 'images/yoga.jpg' %}" alt="Yoga Cats" class="detail-img">
+        {% endif %}
+
+        <div class="card-body">
+            {% if experience.teammate %}
+                <p>led by
+                    <a href="{% url 'teammates:detail' experience.teammate.id %}">{{ experience.teammate }}</a>
+                </p>
+            {% endif %}
+            <p>Price: {{ experience.price }} &euro;</p>
+            <p>Average Rating: {{ experience.avg_rating|stars }}</p>
+            {% if experience.description %}<p>{{ experience.description }}</p>{% endif %}
+
+            {% if experience.memories.count %}
+                <h4 class="card-subheading">in {{ experience.memories.count }} memories</h4>
+                {% for memory in experience.memories.all %}
+                    <p class="mb-1"><a href="{% url 'memories:detail' memory.pk %}">{{ memory }}</a></p>
+                {% endfor %}
+                <div class="thumbnails">
+                    {% for memory in experience.memories.all %}
+                        {% if memory.image %}
+                            <img src="{{ memory.image.url }}" alt="Memory Image">
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="card-footer">
+            <a href="{% url 'experiences:update' experience.slug %}" class="btn btn-primary">Edit</a>
+            <a href="{% url 'experiences:delete' experience.slug %}" class="btn btn-danger">Delete</a>
+        </div>
+    </article>
+{% endblock %}

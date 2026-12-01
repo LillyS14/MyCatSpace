@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+    <h2>Teammates</h2>
+    <section class="row card-list">
+        {% for teammate in teammate_list %}
+            <article class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100">
+                    {% if teammate.image_url %}
+                        <a href="{{ teammate.image_url }}" target="_blank">
+                            <img src="{{ teammate.image_url }}" alt="{{ teammate }}" class="card-img-top">
+                        </a>
+                    {% else %}
+                        <div class="card-img-placeholder"><i class="fa-solid fa-shield-cat"></i></div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h3 class="card-title">{{ teammate }}</h3>
+                        <p class="mb-1"><i class="fa-solid fa-envelope-open"></i> {{ teammate.email }}</p>
+                        {% if teammate.phone %}<p class="mb-1"><i class="fa-solid fa-mobile-vibrate"></i> {{ teammate.phone }}</p>{% endif %}
+                        {% if teammate.description %}<p class="mt-3">{{ teammate.description|truncatewords:10 }}</p>{% endif %}
+                    </div>
+                    <div class="card-footer">
+                        <a class="btn btn-primary btn-sm" href="{% url 'teammates:detail' teammate.pk %}">Details</a>
+                    </div>
+                </div>
+            </article>
+        {% empty %}
+            <div class="my-3">
+                <img src="{% static 'images/sami_mena.jpg' %}" alt="Sami Mena Cats" width="600px" height="auto">
+            </div>
+        {% endfor %}
+    </section>
+
+    <div><a class="btn btn-primary" href="{% url 'teammates:create' %}">Add Teammate</a></div>
+
+{% endblock %}
