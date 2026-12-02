@@ -1,4 +1,5 @@
 from cloudinary.models import CloudinaryField
+from django.contrib.auth import get_user_model
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
 from django.urls import reverse
@@ -6,12 +7,14 @@ from django.urls import reverse
 from mycatspace.mixins import TimeStampMixin
 
 
+UserModel = get_user_model()
+
 # Create your models here.
 class Memory(TimeStampMixin):
     title = models.CharField(max_length=30)
-    author = models.CharField(max_length=30)
+    author = models.ForeignKey(UserModel, on_delete=models.CASCADE, related_name="memories")
     description = models.TextField(blank=True)
-    image = CloudinaryField("image", null=True, blank=True)
+    image = CloudinaryField(null=True, blank=True)
     rating = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(10)],
                                               null=True, blank=True)
     experience = models.ForeignKey("experiences.Experience", on_delete=models.SET_NULL, related_name="memories",

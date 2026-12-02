@@ -1,7 +1,7 @@
 from django.db import models
 from django.utils import timezone
 
-from cats.validators import validate_birthday
+from mycatspace.validators import validate_birthday
 from mycatspace.mixins import TimeStampMixin
 
 

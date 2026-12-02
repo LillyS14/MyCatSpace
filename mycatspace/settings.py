@@ -40,6 +40,7 @@ PROJECT_APS = [
     "experiences",
     "teammates",
     "memories",
+    "accounts",
 ]
 
 INSTALLED_APPS = [
@@ -50,7 +51,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "cloudinary",
-    "cloudinary_storage"
+    "cloudinary_storage",
 ] + PROJECT_APS
 
 MIDDLEWARE = [
@@ -171,3 +172,5 @@ MAILERS = {
         "BACKEND": "django.core.mail.backends.console.EmailBackend",
     },
 }
+
+AUTH_USER_MODEL = "accounts.AppUser"
