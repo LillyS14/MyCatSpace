@@ -14,7 +14,7 @@ class Memory(TimeStampMixin):
     title = models.CharField(max_length=30)
     author = models.ForeignKey(UserModel, on_delete=models.CASCADE, related_name="memories")
     description = models.TextField(blank=True)
-    image = CloudinaryField(null=True, blank=True)
+    image = CloudinaryField(folder="mycatspace/memories", null=True, blank=True)
     rating = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(10)],
                                               null=True, blank=True)
     experience = models.ForeignKey("experiences.Experience", on_delete=models.SET_NULL, related_name="memories",

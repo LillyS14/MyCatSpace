@@ -10,10 +10,10 @@ UserModel = get_user_model()
 class AppUserCreationForm(UserCreationForm):
     class Meta(UserCreationForm.Meta):
         model = UserModel
-        fields = ("username", "email")
+        fields = ("username", "email", "first_name", "last_name")
 
 
 class ProfileEditForm(forms.ModelForm):
     class Meta:
         model = Profile
-        fields = ("nickname", "profile_picture", "bio", "birthday", "phone")
+        fields = ("nickname", "profile_picture", "bio", "birthday", "social_link")
