@@ -15,6 +15,15 @@
                 <i class="fa-solid fa-paw"></i>Share Your Memory</a></li>
             <li><a href="{% url 'contact' %}" {% if view_name == "contact" %}class="active"{% endif %}>
                 <i class="fa-solid fa-at"></i>Contact</a></li>
+            {% if request.user.is_authenticated %}
+                <li><a href="{% url 'profile' pk=request.user.pk %}" {% if view_name == "profile" %}class="active"{% endif %}>
+                    <i class="fa-solid fa-user-lock"></i>Profile</a></li>
+            {% else %}
+                <li><a href="{% url 'login' %}" {% if view_name == "login" %}class="active"{% endif %}>
+                    <i class="fa-solid fa-user-lock"></i>Log in</a></li>
+                <li><a href="{% url 'register' %}" {% if view_name == "register" %}class="active"{% endif %}>
+                    <i class="fa-solid fa-person-circle-plus"></i>Register</a></li>
+            {% endif %}
         </ul>
     </nav>
 {% endwith %}
