@@ -29,3 +29,8 @@ class Profile(TimeStampMixin):
 
     def __str__(self) -> str:
         return self.user.username
+
+    @property
+    def display_name(self) -> str:
+        return self.nickname or "Cat Friend"
+c

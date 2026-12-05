@@ -2,7 +2,7 @@
 
 {% block content %}
     <div class="card detail-card">
-        <h2 class="card-header">{{ profile.nickname|default:"Cat Friend" }}</h2>
+        <h2 class="card-header">{{ profile.display_name }}</h2>
         {% if profile.profile_picture %}
             <img src="{{ profile.profile_picture.url }}" alt="Profile Image" class="detail-img">
         {% endif %}

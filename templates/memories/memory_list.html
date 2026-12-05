@@ -20,15 +20,20 @@
                     {% endif %}
                     <div class="card-body">
                         <h3 class="card-title">{{ memory.title }}</h3>
-                        <p class="card-meta">by {{ memory.author }}</p>
+                        <p class="card-meta">by <a
+                                href="{% url 'profile' memory.author.pk %}">{{ memory.author.profile.display_name }}</a>
+                        </p>
                         {% if memory.experience %}
-                            <p>for <a href="{% url 'experiences:detail' memory.experience.slug %}">{{ memory.experience }}</a></p>
+                            <p>for <a
+                                    href="{% url 'experiences:detail' memory.experience.slug %}">{{ memory.experience }}</a>
+                            </p>
                         {% endif %}
                         {% if memory.cats.all %}
                             <h4 class="card-subheading">featuring</h4>
                             <p>
                                 {% for cat in memory.cats.all %}
-                                    <a href="{% url 'cats:detail' cat.pk %}">{{ cat }}</a>{% if not forloop.last %}, {% endif %}
+                                    <a href="{% url 'cats:detail' cat.pk %}">{{ cat }}</a>
+                                    {% if not forloop.last %}, {% endif %}
                                 {% endfor %}
                             </p>
                         {% endif %}

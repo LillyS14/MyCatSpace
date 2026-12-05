@@ -12,7 +12,8 @@ class Home(TemplateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["first_cat"] = Cat.objects.first()
-        context["recent_top_memories"] = Memory.objects.filter(Q(rating__gte=8) | Q(rating__isnull=True))[:2]
+        context["recent_top_memories"] = Memory.objects.select_related("author__profile").filter(
+            Q(rating__gte=8) | Q(rating__isnull=True))[:2]
         context["latest_top_experiences"] = Experience.objects.select_related("teammate").annotate(
             avg_rating=Avg("memories__rating")).filter(Q(avg_rating__gte=8) | Q(avg_rating__isnull=True),
                                                        is_available=True).order_by("-updated_at")[:2]

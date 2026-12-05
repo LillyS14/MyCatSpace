@@ -4,7 +4,8 @@
 
 {% block content %}
     <article class="card detail-card">
-        <h3 class="card-header">{{ memory }}</h3>
+        <h3 class="card-header">{{ memory.title }}
+            by <a href="{% url 'profile' memory.author.pk %}">{{ memory.author.profile.display_name }}</a></h3>
         {% if memory.image %}
             <a href="{{ memory.image.url }}" target="_blank">
                 <img src="{{ memory.image.url }}" alt="Memory Image" class="detail-img">

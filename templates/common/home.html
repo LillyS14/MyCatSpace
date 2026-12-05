@@ -21,7 +21,9 @@
                     {% endif %}
                     <div class="card-body">
                         <h4 class="card-title">{{ memory.title }}</h4>
-                        <p class="card-meta mb-1">by {{ memory.author }}</p>
+                        <p class="card-meta mb-1">by <a
+                                href="{% url 'profile' memory.author.pk %}">{{ memory.author.profile.display_name }}</a>
+                        </p>
                         <p class="mb-0">{{ memory.rating|stars }}</p>
                     </div>
                     <div class="card-footer">
@@ -75,7 +77,8 @@
                         <p class="mb-0">{{ experience.avg_rating|stars }}</p>
                     </div>
                     <div class="card-footer">
-                        <a class="btn btn-primary btn-sm" href="{% url 'experiences:detail' experience.slug %}">Discover</a>
+                        <a class="btn btn-primary btn-sm"
+                           href="{% url 'experiences:detail' experience.slug %}">Discover</a>
                     </div>
                 </article>
             {% empty %}

@@ -9,7 +9,7 @@ from memories.models import Memory
 
 # Create your views here.
 class MemoryList(ListView):
-    queryset = Memory.objects.select_related("experience").prefetch_related("cats")
+    queryset = Memory.objects.select_related("experience", "author__profile").prefetch_related("cats")
     paginate_by = 3
 
 
@@ -26,7 +26,7 @@ class CreateMemory(LoginRequiredMixin, CreateView):
 
 
 class MemoryDetail(DetailView):
-    queryset = Memory.objects.select_related("experience").prefetch_related("cats")
+    queryset = Memory.objects.select_related("experience", "author__profile").prefetch_related("cats")
 
 
 class UpdateMemory(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
