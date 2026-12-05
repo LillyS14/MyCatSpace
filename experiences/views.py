@@ -1,4 +1,5 @@
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.db.models import Avg, Q
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect
@@ -28,7 +29,7 @@ class ExperienceList(ListView):
         return queryset
 
 
-class CreateExperience(CreateView):
+class CreateExperience(PermissionRequiredMixin, CreateView):
     model = Experience
     form_class = ExperienceCreateForm
     success_url = reverse_lazy("experiences:list")
@@ -40,14 +41,14 @@ class ExperienceDetail(DetailView):
         avg_rating=Avg("memories__rating"))
 
 
-class UpdateExperience(UpdateView):
+class UpdateExperience(PermissionRequiredMixin, UpdateView):
     model = Experience
     form_class = ExperienceUpdateForm
     success_url = reverse_lazy("experiences:list")
     template_name = "common/form.html"
 
 
-class DeleteExperience(DeleteView):
+class DeleteExperience(PermissionRequiredMixin, DeleteView):
     model = Experience
     success_url = reverse_lazy("experiences:list")
     template_name = "common/confirm_delete.html"

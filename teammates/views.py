@@ -1,3 +1,4 @@
+from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DetailView, ListView, UpdateView, DeleteView
 
@@ -10,7 +11,7 @@ class TeammateList(ListView):
     model = Teammate
 
 
-class CreateTeammate(CreateView):
+class CreateTeammate(PermissionRequiredMixin, CreateView):
     model = Teammate
     form_class = TeammateBaseForm
     success_url = reverse_lazy("teammates:list")
@@ -21,14 +22,14 @@ class TeammateDetail(DetailView):
     queryset = Teammate.objects.prefetch_related("experiences")
 
 
-class UpdateTeammate(UpdateView):
+class UpdateTeammate(PermissionRequiredMixin, UpdateView):
     model = Teammate
     form_class = TeammateBaseForm
     success_url = reverse_lazy("teammates:list")
     template_name = "common/form.html"
 
 
-class DeleteTeammate(DeleteView):
+class DeleteTeammate(PermissionRequiredMixin, DeleteView):
     model = Teammate
     success_url = reverse_lazy("teammates:list")
     template_name = "common/confirm_delete.html"

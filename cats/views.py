@@ -1,3 +1,4 @@
+from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.db.models import Q
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DetailView, ListView, UpdateView, DeleteView
@@ -33,7 +34,7 @@ class CatList(ListView):
         return context
 
 
-class CreateCat(CreateView):
+class CreateCat(PermissionRequiredMixin, CreateView):
     model = Cat
     form_class = CatCreateForm
     success_url = reverse_lazy("cats:list")
@@ -44,14 +45,14 @@ class CatDetail(DetailView):
     queryset = Cat.objects.prefetch_related("memories")
 
 
-class UpdateCat(UpdateView):
+class UpdateCat(PermissionRequiredMixin, UpdateView):
     model = Cat
     form_class = CatUpdateForm
     success_url = reverse_lazy("cats:list")
     template_name = "common/form.html"
 
 
-class DeleteCat(DeleteView):
+class DeleteCat(PermissionRequiredMixin, DeleteView):
     model = Cat
     success_url = reverse_lazy("cats:list")
     template_name = "common/confirm_delete.html"
