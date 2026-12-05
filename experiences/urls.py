@@ -12,5 +12,6 @@ urlpatterns = [
             path("", views.ExperienceDetail.as_view(), name="detail"),
             path("update/", views.UpdateExperience.as_view(), name="update"),
             path("delete/", views.DeleteExperience.as_view(), name="delete"),
+            path("save_unsave/", views.save_unsave_experience, name="save_unsave")
         ]))
 ]

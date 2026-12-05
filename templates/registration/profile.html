@@ -11,32 +11,37 @@
             {% if profile.bio %}<p>Bio: {{ profile.bio }}</p>{% endif %}
             {% if profile.birthday %}<p>Birthday: {{ profile.birthday }}</p>{% endif %}
             {% if profile.social_link %}<p>Social: <a href="{{ profile.social_link }}" target="_blank"
-                                                     rel="noopener">{{ profile.social_link }}</a></p>{% endif %}
+                                                      rel="noopener">{{ profile.social_link }}</a></p>{% endif %}
 
             {% if profile.saved_experiences.count %}
-                <h4>Saved {{ profile.saved_experiences.count }} experiences </h4>
+                <h4>Saved {{ profile.saved_experiences.count }} experience{{ profile.saved_experiences.count|pluralize }}</h4>
                 {% for experience in profile.saved_experiences.all %}
                     <p><a href="{% url 'experiences:detail' experience.slug %}"
                           class="btn btn-info">{{ experience }}</a></p>
                 {% endfor %}
             {% endif %}
 
-            {% if request.user == profile.user %}
+            {% if request.user == profile.user or request.user.is_staff %}
                 <h4>Private Details</h4>
                 <p>Username: {{ profile.user.username }}</p>
+                <p>Email: {{ profile.user.email }}</p>
+                {% if profile.phone %}<p>Phone: {{ profile.phone }}</p>{% endif %}
                 <p>Name: {{ profile.user.get_full_name|default:"Anonymous" }}</p>
-                <p><i>To change your name, please <a href="{% url 'contact' %}">contact us</a>.</i></p>
+                <p><i>Usernames cannot be changed. To change your name or email, please
+                    <a href="{% url 'contact' %}">contact us</a>.</i></p>
             {% endif %}
         </div>
 
-        {% if request.user == profile.user %}
+        {% if request.user == profile.user or request.user.is_staff %}
             <div class="card-footer">
                 <a href="{% url 'profile_update' profile.pk %}" class="btn btn-primary">Edit Profile</a>
-                <a href="{% url 'password_change' %}" class="btn btn-primary">Change Password</a>
-                <form method="post" action="{% url 'logout' %}" class="d-inline">
-                    {% csrf_token %}
-                    <button class="btn btn-danger">Log out</button>
-                </form>
+                {% if request.user == profile.user %}
+                    <a href="{% url 'password_change' %}" class="btn btn-primary">Change Password</a>
+                    <form method="post" action="{% url 'logout' %}" class="d-inline">
+                        {% csrf_token %}
+                        <button class="btn btn-danger">Log out</button>
+                    </form>
+                {% endif %}
             </div>
         {% endif %}
     </div>

@@ -2,6 +2,7 @@ from cloudinary.models import CloudinaryField
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import AbstractUser
 from django.db import models
+from phonenumber_field.modelfields import PhoneNumberField
 
 from mycatspace.mixins import TimeStampMixin
 from mycatspace.validators import validate_birthday
@@ -23,6 +24,7 @@ class Profile(TimeStampMixin):
     bio = models.TextField(blank=True)
     birthday = models.DateField(blank=True, null=True, validators=[validate_birthday])
     social_link = models.URLField(blank=True)
+    phone = PhoneNumberField(region="BG", blank=True, null=True)
     saved_experiences = models.ManyToManyField("experiences.Experience", blank=True, related_name="profiles")
 
     def __str__(self) -> str:

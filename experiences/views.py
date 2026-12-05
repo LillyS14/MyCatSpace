@@ -1,5 +1,9 @@
+from django.contrib.auth.decorators import login_required
 from django.db.models import Avg, Q
+from django.http import HttpRequest, HttpResponse
+from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy
+from django.views.decorators.http import require_POST
 from django.views.generic import CreateView, DetailView, ListView, UpdateView, DeleteView
 
 from experiences.forms import ExperienceCreateForm, ExperienceUpdateForm
@@ -32,7 +36,7 @@ class CreateExperience(CreateView):
 
 
 class ExperienceDetail(DetailView):
-    queryset = Experience.objects.select_related("teammate").prefetch_related("memories").annotate(
+    queryset = Experience.objects.select_related("teammate").prefetch_related("memories", "profiles").annotate(
         avg_rating=Avg("memories__rating"))
 
 
@@ -47,3 +51,15 @@ class DeleteExperience(DeleteView):
     model = Experience
     success_url = reverse_lazy("experiences:list")
     template_name = "common/confirm_delete.html"
+
+
+@require_POST
+@login_required
+def save_unsave_experience(request: HttpRequest, slug: str) -> HttpResponse:
+    experience = get_object_or_404(Experience, slug=slug)
+    profile = request.user.profile
+    if experience.profiles.filter(pk=profile.pk).exists():
+        experience.profiles.remove(profile)
+    else:
+        experience.profiles.add(profile)
+    return redirect("experiences:detail", slug=slug)

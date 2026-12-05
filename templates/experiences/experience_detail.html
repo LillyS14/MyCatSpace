@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load experience_extras %}
 {% load memory_extras %}
 {% load static %}
 
@@ -7,7 +8,8 @@
     <article class="card detail-card">
         <div class="card-header">
             <h4 class="mb-0">{{ experience }}</h4>
-            {% if not experience.is_available %}<span class="badge badge-unavailable">CURRENTLY UNAVAILABLE</span>{% endif %}
+            {% if not experience.is_available %}
+                <span class="badge badge-unavailable">CURRENTLY UNAVAILABLE</span>{% endif %}
         </div>
 
         {% if experience.cover_image_url %}
@@ -19,15 +21,19 @@
         <div class="card-body">
             {% if experience.teammate %}
                 <p>led by
-                    <a href="{% url 'teammates:detail' experience.teammate.id %}">{{ experience.teammate }}</a>
+                    <a href="{% url 'teammates:detail' experience.teammate.pk %}">{{ experience.teammate }}</a>
                 </p>
             {% endif %}
             <p>Price: {{ experience.price }} &euro;</p>
             <p>Average Rating: {{ experience.avg_rating|stars }}</p>
             {% if experience.description %}<p>{{ experience.description }}</p>{% endif %}
+            {% if experience.profiles.count %}
+                <p>Saved by {{ experience.profiles.count }} cat friend{{ experience.profiles.count|pluralize }} <i
+                        class="fa-solid fa-heart-circle-check"></i></p>{% endif %}
 
             {% if experience.memories.count %}
-                <h4 class="card-subheading">in {{ experience.memories.count }} memories</h4>
+                <h4 class="card-subheading">Shared in {{ experience.memories.count }}
+                    memor{{ experience.memories.count|pluralize:"y,ies" }}</h4>
                 {% for memory in experience.memories.all %}
                     <p class="mb-1"><a href="{% url 'memories:detail' memory.pk %}">{{ memory }}</a></p>
                 {% endfor %}
@@ -42,8 +48,23 @@
         </div>
 
         <div class="card-footer">
-            <a href="{% url 'experiences:update' experience.slug %}" class="btn btn-primary">Edit</a>
-            <a href="{% url 'experiences:delete' experience.slug %}" class="btn btn-danger">Delete</a>
+            {% if request.user.is_authenticated %}
+                <form action="{% url 'experiences:save_unsave' experience.slug %}" method="post" class="d-inline">
+                    {% csrf_token %}
+                    <button class="btn btn-primary">
+                        {% if not experience|is_saved_by:request.user %}
+                            <i class="fa-solid fa-heart-circle-plus"></i>Save
+                        {% else %}
+                            <i class="fa-solid fa-heart-circle-minus"></i>Unsave
+                        {% endif %}
+                    </button>
+                </form>
+            {% endif %}
+
+            {% if request.user.is_staff %}
+                <a href="{% url 'experiences:update' experience.slug %}" class="btn btn-primary">Edit</a>
+                <a href="{% url 'experiences:delete' experience.slug %}" class="btn btn-danger">Delete</a>
+            {% endif %}
         </div>
     </article>
 {% endblock %}

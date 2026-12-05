@@ -32,9 +32,11 @@
                 {% endfor %}
             </div>
         </div>
-        <div class="card-footer">
-            <a href="{% url 'memories:update' memory.id %}" class="btn btn-primary">Edit</a>
-            <a href="{% url 'memories:delete' memory.id %}" class="btn btn-danger">Delete</a>
-        </div>
+        {% if request.user == memory.author or request.user.is_staff %}
+            <div class="card-footer">
+                <a href="{% url 'memories:update' memory.id %}" class="btn btn-primary">Edit</a>
+                <a href="{% url 'memories:delete' memory.id %}" class="btn btn-danger">Delete</a>
+            </div>
+        {% endif %}
     </article>
 {% endblock %}

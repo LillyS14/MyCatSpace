@@ -19,9 +19,11 @@
                 {% endfor %}
             {% endif %}
         </div>
-        <div class="card-footer">
-            <a href="{% url 'teammates:update' teammate.pk %}" class="btn btn-primary">Edit</a>
-            <a href="{% url 'teammates:delete' teammate.pk %}" class="btn btn-danger">Delete</a>
-        </div>
+        {% if request.user.is_staff %}
+            <div class="card-footer">
+                <a href="{% url 'teammates:update' teammate.pk %}" class="btn btn-primary">Edit</a>
+                <a href="{% url 'teammates:delete' teammate.pk %}" class="btn btn-danger">Delete</a>
+            </div>
+        {% endif %}
     </div>
 {% endblock %}
