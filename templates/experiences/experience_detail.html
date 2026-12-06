@@ -61,8 +61,10 @@
                 </form>
             {% endif %}
 
-            {% if request.user.is_staff %}
+            {% if perms.experiences.change_experience %}
                 <a href="{% url 'experiences:update' experience.slug %}" class="btn btn-primary">Edit</a>
+            {% endif %}
+            {% if perms.experiences.delete_experience %}
                 <a href="{% url 'experiences:delete' experience.slug %}" class="btn btn-danger">Delete</a>
             {% endif %}
         </div>

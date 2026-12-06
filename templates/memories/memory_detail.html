@@ -40,18 +40,25 @@
                                 href="{% url 'profile' comment.author.pk %}">{{ comment.author.profile.display_name }}</a></i>
                         </p>
                         {% if comment.author_id == request.user.pk or perms.memories.change_comment %}
-                            <a href="{% url 'memories:comment_update' pk=comment.pk %}" class="btn btn-sm btn-primary mr-2">Edit</a>
+                            <a href="{% url 'memories:comment_update' pk=comment.pk %}"
+                               class="btn btn-sm btn-primary mr-2">Edit</a>
                         {% endif %}
                         {% if comment.author_id == request.user.pk or perms.memories.delete_comment %}
                             <a href="{% url 'memories:comment_delete' pk=comment.pk %}" class="btn btn-sm btn-danger">Delete</a>
                         {% endif %}
                     </div>
                 {% endfor %}
-                <form method="post" action="{% url 'memories:comment_create' pk=memory.pk %}" class="border-top pt-3">
-                    {% csrf_token %}
-                    {{ comment_form }}
-                    <button class="btn btn-primary mt-2">Comment</button>
-                </form>
+                {% if request.user.is_authenticated %}
+                    <form method="post" action="{% url 'memories:comment_create' pk=memory.pk %}" class="border-top pt-3">
+                        {% csrf_token %}
+                        {{ comment_form.content }}
+                        {{ comment_form.content.errors }}
+                        <button class="btn btn-primary mt-2">Comment</button>
+                    </form>
+                {% else %}
+                    <p class="border-top pt-3"><a href="{% url 'login' %}?next={{ request.path }}">Log in</a> to join
+                        the conversation 🐾</p>
+                {% endif %}
             </div>
         </div>
         {% if memory.author_id == request.user.pk or perms.memories.change_memory or perms.memories.delete_memory %}

@@ -71,7 +71,9 @@
         {% endfor %}
     </section>
 
-    <div><a class="btn btn-primary" href="{% url 'experiences:create' %}">Add Experience</a></div>
+    {% if perms.experiences.add_experience %}
+        <div><a class="btn btn-primary" href="{% url 'experiences:create' %}">Add Experience</a></div>
+    {% endif %}
 
     {% if page_obj.has_other_pages %}
         {% include 'common/pagination.html' %}

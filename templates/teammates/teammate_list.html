@@ -32,6 +32,8 @@
         {% endfor %}
     </section>
 
-    <div><a class="btn btn-primary" href="{% url 'teammates:create' %}">Add Teammate</a></div>
+    {% if perms.teammates.add_teammate %}
+        <div><a class="btn btn-primary" href="{% url 'teammates:create' %}">Add Teammate</a></div>
+    {% endif %}
 
 {% endblock %}

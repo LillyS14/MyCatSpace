@@ -19,10 +19,14 @@
                 {% endfor %}
             {% endif %}
         </div>
-        {% if request.user.is_staff %}
+        {% if perms.teammates.change_teammate or perms.teammates.delete_teammate %}
             <div class="card-footer">
-                <a href="{% url 'teammates:update' teammate.pk %}" class="btn btn-primary">Edit</a>
-                <a href="{% url 'teammates:delete' teammate.pk %}" class="btn btn-danger">Delete</a>
+                {% if perms.teammates.change_teammate %}
+                    <a href="{% url 'teammates:update' teammate.pk %}" class="btn btn-primary">Edit</a>
+                {% endif %}
+                {% if perms.teammates.delete_teammate %}
+                    <a href="{% url 'teammates:delete' teammate.pk %}" class="btn btn-danger">Delete</a>
+                {% endif %}
             </div>
         {% endif %}
     </div>

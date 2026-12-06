@@ -80,7 +80,9 @@
         {% endfor %}
     </section>
 
-    <div class="my-3"><a class="btn btn-primary" href="{% url 'cats:create' %}">Add Cat</a></div>
+    {% if perms.cats.add_cat %}
+        <div class="my-3"><a class="btn btn-primary" href="{% url 'cats:create' %}">Add Cat</a></div>
+    {% endif %}
 
     {% if page_obj.has_other_pages %}
         {% include 'common/pagination.html' %}

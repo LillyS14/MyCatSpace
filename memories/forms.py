@@ -34,7 +34,16 @@ class MemoryDeleteForm(DisabledFieldsFormMixin, MemoryBaseForm):
 class CommentBaseForm(StyledFormMixin, forms.ModelForm):
     class Meta:
         model = Comment
-        fields = ("content", )
+        fields = ("content",)
+        widgets = {
+            "content": forms.Textarea(attrs={"rows": 3, "placeholder": "Share your thoughts...", "aria-label": "Comment"})
+        }
+        error_messages = {
+            "content": {
+                "required": "Your comment is empty. Please share a thought first. 🐾",
+                "max_length": "Comments can be up to %(limit_value)d characters and yours is %(show_value)d. Please shorten it. 🐾",
+            },
+        }
 
 
 class CommentCreateForm(CommentBaseForm):
