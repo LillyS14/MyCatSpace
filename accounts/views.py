@@ -1,6 +1,10 @@
+from django.contrib.auth import get_user_model
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.contrib.auth.views import redirect_to_login
 from django.http import HttpRequest, HttpResponse, HttpResponseForbidden
 from django.shortcuts import render, get_object_or_404, redirect
+from django.urls import reverse_lazy
+from django.views.generic import DeleteView
 
 from accounts.forms import ProfileEditForm, AppUserCreationForm
 from accounts.models import Profile
@@ -31,7 +35,7 @@ def profile_update(request: HttpRequest, pk: int) -> HttpResponse:
 
     profile = get_object_or_404(Profile.objects.select_related("user"), pk=pk)
 
-    if not(request.user == profile.user or request.user.is_staff):
+    if not(request.user == profile.user or request.user.has_perm("accounts.change_profile")):
         return HttpResponseForbidden()
 
     form = ProfileEditForm(request.POST or None, request.FILES or None, instance=profile)
@@ -41,3 +45,12 @@ def profile_update(request: HttpRequest, pk: int) -> HttpResponse:
         return redirect("profile", pk=pk)
 
     return render(request, "common/form.html", {"form": form})
+
+
+class DeleteUser(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
+    model = get_user_model()
+    success_url = reverse_lazy("home")
+    template_name = "common/confirm_delete.html"
+
+    def test_func(self):
+        return self.get_object() == self.request.user or self.request.user.has_perm("accounts.delete_appuser")

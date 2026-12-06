@@ -1,12 +1,13 @@
 from django.contrib.auth import views
 from django.urls import path, include
 
-from accounts.views import profile_view, profile_update, register
+from accounts.views import profile_view, profile_update, register, DeleteUser
 
 urlpatterns = [
     path("profile/<int:pk>/", include([
         path("", profile_view, name="profile"),
-        path("update/", profile_update, name="profile_update"),
+        path("update/", profile_update, name="update_profile"),
+        path("delete/", DeleteUser.as_view(), name="delete_user")
     ])),
     path("register/", register, name="register"),
     path("login/", views.LoginView.as_view(), name="login"),

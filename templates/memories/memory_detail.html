@@ -32,11 +32,36 @@
                     {% endif %}
                 {% endfor %}
             </div>
+            <div>
+                {% for comment in memory.comments.all %}
+                    <div class="comment border-top pt-2 pb-2">
+                        <p class="mb-1">{{ comment.content }}</p>
+                        <p class="mb-2 small"><i>by <a
+                                href="{% url 'profile' comment.author.pk %}">{{ comment.author.profile.display_name }}</a></i>
+                        </p>
+                        {% if comment.author_id == request.user.pk or perms.memories.change_comment %}
+                            <a href="{% url 'memories:comment_update' pk=comment.pk %}" class="btn btn-sm btn-primary mr-2">Edit</a>
+                        {% endif %}
+                        {% if comment.author_id == request.user.pk or perms.memories.delete_comment %}
+                            <a href="{% url 'memories:comment_delete' pk=comment.pk %}" class="btn btn-sm btn-danger">Delete</a>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                <form method="post" action="{% url 'memories:comment_create' pk=memory.pk %}" class="border-top pt-3">
+                    {% csrf_token %}
+                    {{ comment_form }}
+                    <button class="btn btn-primary mt-2">Comment</button>
+                </form>
+            </div>
         </div>
-        {% if request.user == memory.author or request.user.is_staff %}
+        {% if memory.author_id == request.user.pk or perms.memories.change_memory or perms.memories.delete_memory %}
             <div class="card-footer">
-                <a href="{% url 'memories:update' memory.id %}" class="btn btn-primary">Edit</a>
-                <a href="{% url 'memories:delete' memory.id %}" class="btn btn-danger">Delete</a>
+                {% if request.user.pk == memory.author_id or perms.memories.change_memory %}
+                    <a href="{% url 'memories:update' memory.id %}" class="btn btn-primary">Edit</a>
+                {% endif %}
+                {% if request.user.pk == memory.author_id or perms.memories.delete_memory %}
+                    <a href="{% url 'memories:delete' memory.id %}" class="btn btn-danger">Delete</a>
+                {% endif %}
             </div>
         {% endif %}
     </article>

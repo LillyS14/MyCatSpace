@@ -12,5 +12,8 @@ urlpatterns = [
         path("", views.MemoryDetail.as_view(), name="detail"),
         path("update/", views.UpdateMemory.as_view(), name="update"),
         path("delete/", views.DeleteMemory.as_view(), name="delete"),
-    ]))
+        path("comments/create/", views.CreateComment.as_view(), name="comment_create"),
+    ])),
+    path("comments/update/<int:pk>/", views.UpdateComment.as_view(), name="comment_update"),
+    path("comments/delete/<int:pk>/", views.DeleteComment.as_view(), name="comment_delete"),
 ]

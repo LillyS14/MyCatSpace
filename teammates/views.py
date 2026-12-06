@@ -16,6 +16,7 @@ class CreateTeammate(PermissionRequiredMixin, CreateView):
     form_class = TeammateBaseForm
     success_url = reverse_lazy("teammates:list")
     template_name = "common/form.html"
+    permission_required = "teammates.add_teammate"
 
 
 class TeammateDetail(DetailView):
@@ -27,9 +28,11 @@ class UpdateTeammate(PermissionRequiredMixin, UpdateView):
     form_class = TeammateBaseForm
     success_url = reverse_lazy("teammates:list")
     template_name = "common/form.html"
+    permission_required = "teammates.change_teammate"
 
 
 class DeleteTeammate(PermissionRequiredMixin, DeleteView):
     model = Teammate
     success_url = reverse_lazy("teammates:list")
     template_name = "common/confirm_delete.html"
+    permission_required = "teammates.delete_teammate"

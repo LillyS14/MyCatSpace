@@ -39,6 +39,7 @@ class CreateCat(PermissionRequiredMixin, CreateView):
     form_class = CatCreateForm
     success_url = reverse_lazy("cats:list")
     template_name = "common/form.html"
+    permission_required = "cats.add_cat"
 
 
 class CatDetail(DetailView):
@@ -50,9 +51,11 @@ class UpdateCat(PermissionRequiredMixin, UpdateView):
     form_class = CatUpdateForm
     success_url = reverse_lazy("cats:list")
     template_name = "common/form.html"
+    permission_required = "cats.change_cat"
 
 
 class DeleteCat(PermissionRequiredMixin, DeleteView):
     model = Cat
     success_url = reverse_lazy("cats:list")
     template_name = "common/confirm_delete.html"
+    permission_required = "cats.delete_cat"

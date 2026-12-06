@@ -18,3 +18,10 @@ class StyledFormMixin:
                 field.label += "*"
             if not isinstance(field.widget, forms.CheckboxInput):
                 field.widget.attrs.update({"class": "form-control"})
+
+
+class DisabledFieldsFormMixin:
+    def __init__(self, *args, **kwargs) -> None:
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.disabled = True

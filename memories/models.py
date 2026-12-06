@@ -29,3 +29,15 @@ class Memory(TimeStampMixin):
 
     def get_absolute_url(self):
         return reverse("memories:detail", kwargs={"pk": self.pk})
+
+
+class Comment(TimeStampMixin):
+    content = models.CharField(max_length=600)
+    author = models.ForeignKey(UserModel, on_delete=models.CASCADE, related_name="comments")
+    memory = models.ForeignKey("Memory", on_delete=models.CASCADE, related_name="comments")
+
+    class Meta:
+        ordering = ["created_at"]
+
+    def __str__(self) -> str:
+        return f"{self.author}: {self.content[:30]}"

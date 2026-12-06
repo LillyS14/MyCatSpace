@@ -34,6 +34,7 @@ class CreateExperience(PermissionRequiredMixin, CreateView):
     form_class = ExperienceCreateForm
     success_url = reverse_lazy("experiences:list")
     template_name = "common/form.html"
+    permission_required = "experiences.add_experience"
 
 
 class ExperienceDetail(DetailView):
@@ -46,12 +47,14 @@ class UpdateExperience(PermissionRequiredMixin, UpdateView):
     form_class = ExperienceUpdateForm
     success_url = reverse_lazy("experiences:list")
     template_name = "common/form.html"
+    permission_required = "experiences.change_experience"
 
 
 class DeleteExperience(PermissionRequiredMixin, DeleteView):
     model = Experience
     success_url = reverse_lazy("experiences:list")
     template_name = "common/confirm_delete.html"
+    permission_required = "experiences.delete_experience"
 
 
 @require_POST

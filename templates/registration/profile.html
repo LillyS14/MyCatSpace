@@ -14,14 +14,15 @@
                                                       rel="noopener">{{ profile.social_link }}</a></p>{% endif %}
 
             {% if profile.saved_experiences.count %}
-                <h4>Saved {{ profile.saved_experiences.count }} experience{{ profile.saved_experiences.count|pluralize }}</h4>
+                <h4>Saved {{ profile.saved_experiences.count }}
+                    experience{{ profile.saved_experiences.count|pluralize }}</h4>
                 {% for experience in profile.saved_experiences.all %}
                     <p><a href="{% url 'experiences:detail' experience.slug %}"
                           class="btn btn-info">{{ experience }}</a></p>
                 {% endfor %}
             {% endif %}
 
-            {% if request.user == profile.user or request.user.is_staff %}
+            {% if request.user == profile.user or perms.accounts.change_profile or perms.accounts.delete_appuser %}
                 <h4>Private Details</h4>
                 <p>Username: {{ profile.user.username }}</p>
                 <p>Email: {{ profile.user.email }}</p>
@@ -32,9 +33,14 @@
             {% endif %}
         </div>
 
-        {% if request.user == profile.user or request.user.is_staff %}
+        {% if request.user == profile.user or perms.accounts.change_profile or perms.accounts.delete_appuser %}
             <div class="card-footer">
-                <a href="{% url 'profile_update' profile.pk %}" class="btn btn-primary">Edit Profile</a>
+                {% if request.user == profile.user or perms.accounts.change_profile %}
+                    <a href="{% url 'update_profile' profile.pk %}" class="btn btn-primary">Edit Profile</a>
+                {% endif %}
+                {% if request.user == profile.user or perms.accounts.delete_appuser %}
+                    <a href="{% url 'delete_user' profile.pk %}" class="btn btn-danger">Delete Account & Linked Data</a>
+                {% endif %}
                 {% if request.user == profile.user %}
                     <a href="{% url 'password_change' %}" class="btn btn-primary">Change Password</a>
                     <form method="post" action="{% url 'logout' %}" class="d-inline">
