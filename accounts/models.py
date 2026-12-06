@@ -33,4 +33,3 @@ class Profile(TimeStampMixin):
     @property
     def display_name(self) -> str:
         return self.nickname or "Cat Friend"
-c

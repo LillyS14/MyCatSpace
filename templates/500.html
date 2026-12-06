@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+    <div class="error-page">
+        <h2>OOPS... Sorry, Error 500 - The server couldn't fulfill your request</h2>
+
+        <img src="{% static 'images/oops.gif' %}"
+             alt="Cat typing on a laptop">
+
+        <h4 class="mt-3">No hiss! Please try again in a few minutes and refresh.</h4>
+        <a class="btn btn-primary" href="{% url 'home' %}">Paw Home</a>
+    </div>
+{% endblock %}

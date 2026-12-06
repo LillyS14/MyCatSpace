@@ -2,7 +2,7 @@
 
 {% block content %}
     <div class="form-card">
-        <p>Are you sure you want to delete {{ object }}?</p>
+        <p>Are you sure you want to delete {{ object }}? This action is irreversible.</p>
         <form method="post">
             {% csrf_token %}
             <button class="delete-button btn btn-danger">Delete</button>
