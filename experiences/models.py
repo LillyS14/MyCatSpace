@@ -1,5 +1,5 @@
 from django.core.validators import MinValueValidator
-from django.db import models
+from django.db import models, transaction
 from django.utils.text import slugify
 
 from mycatspace.mixins import TimeStampMixin
@@ -14,17 +14,18 @@ class Experience(TimeStampMixin):
     teammate = models.ForeignKey("teammates.Teammate", on_delete=models.SET_NULL, null=True, blank=True,
                                  related_name="experiences")
     is_available = models.BooleanField(default=True, blank=True)
-    slug = models.SlugField(blank=True, unique=True)
+    slug = models.SlugField(unique=True, blank=True, null=True, editable=False)
 
     class Meta:
         ordering = ["-updated_at"]
 
     def save(self, *args, **kwargs) -> None:
-        super().save(*args, **kwargs)
-        new_slug = slugify(f"{self.name}-{self.pk}")
-        if self.slug != new_slug:
-            self.slug = new_slug
-            super().save(update_fields=["slug"])
+        with transaction.atomic():
+            super().save(*args, **kwargs)
+            new_slug = slugify(f"{self.name}-{self.pk}")
+            if self.slug != new_slug:
+                self.slug = new_slug
+                super().save(update_fields=["slug"])
 
     def __str__(self) -> str:
         return self.name

@@ -36,3 +36,7 @@ class DeleteTeammate(PermissionRequiredMixin, DeleteView):
     success_url = reverse_lazy("teammates:list")
     template_name = "common/confirm_delete.html"
     permission_required = "teammates.delete_teammate"
+
+    def form_valid(self, form):
+        self.object.experiences.update(is_available=False)
+        return super().form_valid(form)

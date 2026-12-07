@@ -10,7 +10,8 @@
             <input type="search" name="query" value="{{ request.GET.query }}" class="form-control"
                    placeholder="Search by name, description or teammate..." aria-label="Search experiences">
             <div class="input-group-append">
-                <button class="btn btn-primary" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+                <button class="btn btn-primary" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Search
+                </button>
             </div>
         </div>
         {% if request.GET.query %}
@@ -32,6 +33,8 @@
                     {% endif %}
                     <div class="card-body">
                         <h3 class="card-title">{{ experience }}</h3>
+                        {% if not experience.is_available %}
+                            <span class="badge badge-unavailable">CURRENTLY UNAVAILABLE</span>{% endif %}
                         <p class="card-meta">{{ experience.price }} &euro;
                             {% if experience.teammate %}&middot; with {{ experience.teammate }}{% endif %}</p>
                         {% if experience.description %}

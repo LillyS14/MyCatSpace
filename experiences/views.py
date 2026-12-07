@@ -16,8 +16,11 @@ class ExperienceList(ListView):
     paginate_by = 6
 
     def get_queryset(self):
-        queryset = (Experience.objects.filter(is_available=True).select_related("teammate").prefetch_related("memories")
+        queryset = (Experience.objects.select_related("teammate").prefetch_related("memories")
                     .annotate(avg_rating=Avg("memories__rating")).order_by("-updated_at"))
+
+        if not self.request.user.has_perm("experiences.change_experience"):
+            queryset = queryset.filter(is_available=True)
 
         q = self.request.GET.get("query")
 

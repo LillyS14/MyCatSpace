@@ -13,11 +13,12 @@ The required environment variables are listed in `.env.example` (`SECRET_KEY`, `
 2. Virtual environment: `python -m venv .venv`
 3. Activate the environment: `.venv\Scripts\activate` on Windows, `source .venv/bin/activate` on macOS/Linux. 
 4. Install dependencies: `pip install -r requirements.txt`
-5. Then run migrations: `python manage.py migrate`
-6. Run: `python manage.py runserver`, (use the default port 8000, since the demo images are linked to it). 
-7. Open http://127.0.0.1:8000/
-8. To preview the custom 404 page, set `DEBUG = False` in `mycatspace/settings.py` and run
-   `python manage.py runserver --insecure`. Set it back to True afterward.
+5. Copy `.env.example` to `.env` and fill it in.
+6. Create the PostgreSQL database. Then run migrations: `python manage.py migrate`
+7. To create a superuser, run `python manage.py createsuperuser`
+8. Run: `python manage.py runserver`, (use the default port 8000, since the demo images are linked to it). 
+9. Open http://127.0.0.1:8000/
+10. To preview the custom 404 and 500 pages, set `DEBUG=False` in `.env` and run `python manage.py runserver --insecure`. Set it back to True afterward. 
 
 ## Apps
 

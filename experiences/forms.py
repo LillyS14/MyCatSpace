@@ -8,7 +8,7 @@ from experiences.models import Experience
 class ExperienceBaseForm(StyledFormMixin, forms.ModelForm):
     class Meta:
         model = Experience
-        exclude = ["slug"]
+        fields = ("name", "description", "cover_image_url", "price", "teammate", "is_available")
         widgets = {
             "cover_image_url": forms.URLInput(attrs={"placeholder": "https://example.com"})
         }
