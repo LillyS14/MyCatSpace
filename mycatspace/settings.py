@@ -165,15 +165,33 @@ STORAGES = {
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    "default": {
-        "BACKEND": "django.core.mail.backends.console.EmailBackend",
-    },
-}
-
 MAILJET_API_KEY = os.getenv("MAILJET_API_KEY")
 MAILJET_SECRET_KEY = os.getenv("MAILJET_SECRET_KEY")
 MAILJET_EMAIL = os.getenv("MAILJET_EMAIL")
+
+# With Mailjet keys, Django's emails (e.g. password reset) are sent via Mailjet SMTP; without them, they're printed to the console.
+if MAILJET_API_KEY:
+    MAILERS = {
+        "default": {
+            "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+            "OPTIONS": {
+                "host": "in-v3.mailjet.com",
+                "port": 587,
+                "use_tls": True,
+                "username": MAILJET_API_KEY,
+                "password": MAILJET_SECRET_KEY,
+                "timeout": 10,
+            },
+        },
+    }
+else:
+    MAILERS = {
+        "default": {
+            "BACKEND": "django.core.mail.backends.console.EmailBackend",
+        },
+    }
+
+DEFAULT_FROM_EMAIL = MAILJET_EMAIL or "webmaster@localhost"
 
 LOGGING = {
     "version": 1,

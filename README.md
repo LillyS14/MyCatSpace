@@ -17,7 +17,7 @@ share their memories of this dream space with others. Besides having a great tim
 - Image uploads use `Cloudinary`. Create a free account and fill in the `CLOUDINARY_*` variables in `.env`.
   Optional: without valid Cloudinary keys the app still runs and all pages work, but uploading an image (memory or profile picture) is unavailable: the form shows a friendly error message instead.
 - Emails get sent via `Mailjet`. Create a free account and fill in the `MAILJET_*` variables in `.env`.
-  Optional: without Mailjet keys, registration still works; the welcome email is skipped and the error is logged.
+  Optional: without Mailjet keys, registration still works (the welcome email is skipped) and password reset emails are printed to the console instead of being sent.
 
 ## How to install and run
 
@@ -84,7 +84,7 @@ that the submitted phone numbers follow valid numbering formats and are stored c
 Google Maps Integration: Embedded Google Maps using an iframe to display the location and help customers find the
 address easily.
 
-Mailjet Integration: Welcome emails get automatically sent upon successful registration.
+Mailjet Integration: Welcome emails get automatically sent upon successful registration (Mailjet API), and password reset emails are sent via Mailjet SMTP.
 
 Async + API call: Home page with an async view that fetches a random cat fact from the external `catfact.ninja` API 
 concurrently with its database queries via `asyncio.gather`.
