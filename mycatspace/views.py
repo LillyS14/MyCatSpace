@@ -19,7 +19,7 @@ async def get_cat_fact():
             response = await client.get(CAT_FACT_URL)
             response.raise_for_status()
             return response.json()["fact"]
-    except (httpx.HTTPError, KeyError, ValueError):
+    except (httpx.HTTPError, KeyError, ValueError, TypeError):
         return FALLBACK_CAT_FACT
 
 

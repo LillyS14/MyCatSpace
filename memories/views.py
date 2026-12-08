@@ -3,11 +3,12 @@ from django.db.models import Prefetch
 from django.shortcuts import get_object_or_404
 from django.urls import reverse_lazy, reverse
 from django.views.generic import CreateView, DetailView, ListView, UpdateView, DeleteView
-from django.contrib import messages
+from django.contrib.messages.views import SuccessMessageMixin
 
 from memories.forms import MemoryCreateForm, MemoryUpdateForm, MemoryDeleteForm, CommentCreateForm, CommentUpdateForm, \
     CommentDeleteForm
 from memories.models import Memory, Comment
+from mycatspace.mixins import ImageUploadErrorMixin
 
 
 # Create your views here.
@@ -16,15 +17,15 @@ class MemoryList(ListView):
     paginate_by = 3
 
 
-class CreateMemory(LoginRequiredMixin, CreateView):
+class CreateMemory(LoginRequiredMixin, ImageUploadErrorMixin, SuccessMessageMixin, CreateView):
     model = Memory
     form_class = MemoryCreateForm
     template_name = "common/form.html"
     success_url = reverse_lazy("memories:list")
+    success_message = "Memory added successfully."
 
     def form_valid(self, form):
         form.instance.author = self.request.user
-        messages.success(self.request, "Memory added successfully.")
         return super().form_valid(form)
 
 
@@ -38,15 +39,14 @@ class MemoryDetail(DetailView):
         return context
 
 
-class UpdateMemory(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
+class UpdateMemory(LoginRequiredMixin, UserPassesTestMixin, ImageUploadErrorMixin, SuccessMessageMixin, UpdateView):
     model = Memory
     form_class = MemoryUpdateForm
     success_url = reverse_lazy("memories:list")
     template_name = "common/form.html"
 
-    def form_valid(self, form):
-        messages.success(self.request, f"Memory {self.object} updated successfully.")
-        return super().form_valid(form)
+    def get_success_message(self, cleaned_data):
+        return f"Memory {self.object} updated successfully."
 
     def test_func(self):
         return self.get_object().author == self.request.user or self.request.user.has_perm("memories.change_memory")
