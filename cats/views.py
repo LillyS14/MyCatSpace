@@ -2,9 +2,12 @@ from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.db.models import Q
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DetailView, ListView, UpdateView, DeleteView
+from rest_framework import generics
+from rest_framework.permissions import DjangoModelPermissionsOrAnonReadOnly
 
 from cats.forms import CatCreateForm, CatUpdateForm
 from cats.models import Cat
+from cats.serializers import CatSerializer
 
 
 # Create your views here.
@@ -59,3 +62,15 @@ class DeleteCat(PermissionRequiredMixin, DeleteView):
     success_url = reverse_lazy("cats:list")
     template_name = "common/confirm_delete.html"
     permission_required = "cats.delete_cat"
+
+
+class CatListCreateAPI(generics.ListCreateAPIView):
+    queryset = Cat.objects.all()
+    serializer_class = CatSerializer
+    permission_classes = [DjangoModelPermissionsOrAnonReadOnly]
+
+
+class CatDetailAPI(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Cat.objects.all()
+    serializer_class = CatSerializer
+    permission_classes = [DjangoModelPermissionsOrAnonReadOnly]

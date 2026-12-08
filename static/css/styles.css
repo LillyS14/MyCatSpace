@@ -376,3 +376,7 @@ footer {
 footer .script {
     font-size: 1.3rem;
 }
+
+footer a {
+    color: var(--rose);
+}
