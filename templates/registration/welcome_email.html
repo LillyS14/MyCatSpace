@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to CatSpace</title>
+</head>
+<body style="margin: 0; padding: 20px; background-color: seashell; font-family: Arial, sans-serif; color: darkslategray;">
+    <div style="max-width: 600px; margin: 0 auto; background-color: white; border: 1px solid #ead9d0; border-radius: 10px;">
+
+    <div style="background-color: mistyrose; border-bottom: 4px double #c08497; border-radius: 10px 10px 0 0; padding: 20px; text-align: center;">
+        <h1 style="margin: 0; font-family: Georgia, serif; color: teal;">&#128571; Welcome to CatSpace!</h1>
+    </div>
+
+    <div style="padding: 20px 30px; line-height: 1.6;">
+        <p>Dear {{ username|capfirst|default:"Cat Friend" }},</p>
+        <p>Your profile has been created successfully. Enjoy browsing through our website.
+            We cannot wait to meet you and share our cat love!</p>
+        <p>If you have any questions, please do not hesitate to contact us.</p>
+        <p>Have a PURRfect day!</p>
+        <p>Sincerely,<br>The CatSpace Team</p>
+    </div>
+
+    </div>
+</body>
+</html>

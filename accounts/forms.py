@@ -25,6 +25,7 @@ class ProfileEditForm(StyledFormMixin, forms.ModelForm):
         fields = ("nickname", "profile_picture", "bio", "birthday", "social_link", "phone")
         widgets = {
             "social_link": forms.URLInput(attrs={"placeholder": "e.g., https://instagram.com/your-username-here"}),
+            "birthday": forms.DateInput(attrs={"type": "date"}),
         }
         error_messages = {
             "phone": {
